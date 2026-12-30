@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call: # release.yml runs these checks before publishing
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - run: ./mvnw -B verify
+      - name: Keep test reports when something fails
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: target/surefire-reports
+      - uses: actions/upload-artifact@v7
+        with:
+          name: portable-zip
+          path: dist/picture-service.zip
+          if-no-files-found: error
+
+  container:
+    name: Container starts and works
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create throw-away database passwords
+        run: bash scripts/generate-secrets.sh
+      - name: Start and wait until healthy
+        run: docker compose up --build --wait --wait-timeout 120
+      # Uses the real image sites, so an outage there warns instead of failing the build.
+      - name: Smoke test
+        run: bash scripts/smoke-test.sh || echo "::warning::Smoke test failed. An image site may be down; check this step's log."
+      - name: Show app logs
+        if: always()
+        run: docker compose logs

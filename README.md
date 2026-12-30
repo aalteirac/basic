@@ -84,6 +84,19 @@ Errors are JSON with a readable `detail` and a `requestId`:
 bash scripts/smoke-test.sh  # end-to-end check of a running app, using the real image sites
 ```
 
+## CI/CD
+
+GitHub Actions workflows are in `.github/workflows/`.
+
+- **CI** (`ci.yml`) runs on every push to `main` and every pull request: tests, then a container
+  start and smoke test.
+- **Release** (`release.yml`) runs on version tags. It repeats CI, pushes an amd64 and arm64 image to
+  `ghcr.io`, and creates a GitHub release with the portable zip.
+
+```bash
+git tag v1.0.0 && git push origin v1.0.0
+```
+
 ## Troubleshooting
 
 Every response has an `X-Request-Id` header. Search the log for it to see the whole request:
