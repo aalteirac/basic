@@ -1,0 +1,70 @@
+:root {
+    color-scheme: light dark;
+    --accent: #2563eb;
+    --error: #dc2626;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    display: flex;
+    justify-content: center;
+    background: Canvas;
+    color: CanvasText;
+}
+
+main {
+    width: min(40rem, 100%);
+    padding: 1.5rem;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+}
+
+select, input, button {
+    font: inherit;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #8888;
+    border-radius: 0.375rem;
+}
+
+input {
+    width: 4rem;
+}
+
+button {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: transparent;
+    color: inherit;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.error {
+    color: var(--error);
+}
+
+img {
+    max-width: 100%;
+    border-radius: 0.5rem;
+}

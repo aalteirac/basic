@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Animal pictures</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+    <h1>Animal pictures</h1>
+
+    <form id="picture-form">
+        <label>Animal
+            <select id="animal">
+                <option value="cat">Cat</option>
+                <option value="dog">Dog</option>
+                <option value="bear">Bear</option>
+            </select>
+        </label>
+        <label>How many
+            <input id="count" type="number" min="1" max="10" value="1" required>
+        </label>
+        <button type="submit">Fetch and save</button>
+        <button type="button" id="show-latest" class="secondary">Show latest</button>
+    </form>
+
+    <p id="status" role="status"></p>
+    <img id="picture" alt="" hidden>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

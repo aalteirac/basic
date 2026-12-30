@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.2.0 https://maven.apache.org/xsd/assembly-2.2.0.xsd">
+    <id>dist</id>
+    <formats>
+        <format>zip</format>
+    </formats>
+    <!-- Only the files listed here are shipped, so secrets/ and data/ can never slip in -->
+    <fileSets>
+        <fileSet>
+            <directory>${project.basedir}</directory>
+            <outputDirectory>/</outputDirectory>
+            <!-- Maven drops .gitignore by default; without it, secrets/ could be committed -->
+            <useDefaultExcludes>false</useDefaultExcludes>
+            <excludes>
+                <exclude>**/.DS_Store</exclude>
+            </excludes>
+            <includes>
+                <include>pom.xml</include>
+                <include>README.md</include>
+                <include>Dockerfile</include>
+                <include>compose.yaml</include>
+                <include>.dockerignore</include>
+                <include>.gitignore</include>
+                <include>.mvn/**</include>
+                <include>src/**</include>
+                <include>mvnw.cmd</include>
+            </includes>
+        </fileSet>
+        <fileSet>
+            <directory>${project.basedir}</directory>
+            <outputDirectory>/</outputDirectory>
+            <includes>
+                <include>mvnw</include>
+                <include>scripts/*.sh</include>
+            </includes>
+            <fileMode>0755</fileMode>
+        </fileSet>
+        <fileSet>
+            <directory>${project.build.directory}</directory>
+            <outputDirectory>/</outputDirectory>
+            <includes>
+                <include>picture-service.jar</include>
+            </includes>
+        </fileSet>
+    </fileSets>
+</assembly>

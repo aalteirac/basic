@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    image: picture-service:1.0.0
+    ports:
+      # Only reachable from this machine, because the API has no authentication.
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    secrets:
+      - db_password
+      - db_file_password
+    volumes:
+      - picture-data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+# Mounted as files under /run/secrets, so passwords never show up in "docker inspect".
+secrets:
+  db_password:
+    file: ./secrets/db_password
+  db_file_password:
+    file: ./secrets/db_file_password
+
+volumes:
+  picture-data:

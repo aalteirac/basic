@@ -1,0 +1,8 @@
+target/
+dist/
+data/
+secrets/
+.snowflake/
+.DS_Store
+.idea/
+*.iml
